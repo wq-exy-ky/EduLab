@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Administrare – EduLab</title><link rel="stylesheet" href="../css/style.css"><link rel="stylesheet" href="../css/admin.css"></head>
+<body class="admin-page">
+<header class="site-header"><div class="container navbar"><a href="../index.html" class="logo">Edu<span>Lab</span></a><nav class="admin-nav"><a href="../index.html">Vezi site-ul</a><button id="logoutBtn" class="button button-light">Deconectare</button></nav></div></header>
+<main class="admin-container">
+  <section class="admin-welcome"><div><p class="eyebrow">SPAȚIUL TĂU DE LUCRU</p><h1>Panou de administrare</h1><p class="muted">Creează lecții și organizează materialele pentru elevi.</p></div><div class="stat-card"><span id="lessonCount">0</span><small>lecții publicate</small></div></section>
+  <section class="admin-panel"><div class="panel-heading"><div><p class="eyebrow">CONȚINUT NOU</p><h2 id="formTitle">Adaugă o lecție nouă</h2></div></div>
+    <form id="lessonForm" class="admin-form">
+      <div class="form-grid"><div class="field"><label for="title">Titlul lecției *</label><input type="text" id="title" maxlength="160" placeholder="Ex.: Mișcarea rectilinie uniformă" required></div>
+      <div class="field"><label for="subject">Disciplina *</label><select id="subject" required><option value="">Alege disciplina</option><option value="physics">Fizică</option><option value="informatics">Informatică</option><option value="mathematics">Matematică</option></select></div></div>
+      <div class="field"><label for="description">Descriere scurtă</label><textarea id="description" rows="2" maxlength="350" placeholder="Despre ce este această lecție?"></textarea></div>
+      <div class="field"><label for="content">Conținutul lecției</label><textarea id="content" rows="9" placeholder="Scrie explicația lecției, exemplele și observațiile..."></textarea></div>
+      <div class="form-grid"><div class="field upload-field"><label for="images">Imagini (opțional)</label><input type="file" id="images" accept="image/jpeg,image/png,image/webp,image/gif" multiple><small>JPG, PNG, WEBP sau GIF · maximum 20 MB/fișier</small><div id="selectedImages" class="selected-files"></div><div id="existingImages" class="selected-files"></div></div>
+      <div class="field upload-field"><label for="documents">Documente (opțional)</label><input type="file" id="documents" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" multiple><small>PDF, Word, PowerPoint sau TXT · maximum 20 MB/fișier</small><div id="selectedDocuments" class="selected-files"></div><div id="existingDocuments" class="selected-files"></div></div></div>
+      <div class="form-actions"><button type="submit" id="saveBtn" class="button button-primary">Publică lecția</button><button type="button" id="cancelEditBtn" class="button button-light" hidden>Anulează editarea</button></div>
+    </form>
+  </section>
+  <section class="admin-panel"><div class="panel-heading"><div><p class="eyebrow">BIBLIOTECA EDULAB</p><h2>Lecții existente</h2></div></div><div id="adminLessons" class="admin-lesson-list"></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/supabase.js"></script><script src="../js/auth.js"></script><script src="../js/lessons.js"></script><script src="../js/admin.js"></script>
+</body></html>
